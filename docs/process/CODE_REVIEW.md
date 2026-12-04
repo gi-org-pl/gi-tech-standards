@@ -24,7 +24,9 @@ When conditions from above are fulfilled, you can proceed with the code review p
    green _"New pull request"_ button. Select the branch you want to merge into the `main` branch and the branch you want to
    merge. Make sure to resolve all the conflicts before creating a pull request. Do not forget to fill these fields:
    - **Title**: The title of the PR should be descriptive and in present simple tense. For example,
-     _"Implement calculation results cache"._
+     _"Implement calculation results cache"._ In backend repositories, the title is a Conventional Commit, such as
+     _"feat: Implement calculation results cache"_. It names the squashed commit and sets the version, so do not
+     change the version by hand (see [Pull requests and versions](../backend/conventions/PULL_REQUESTS.md)).
    - **Description**: Description of the PR is usually not needed at all. Add something in this section only if you feel
      that reviewer should see something or remember something while reviewing the code.
    - **Labels**: We do not use GitHub labels for pull requests.

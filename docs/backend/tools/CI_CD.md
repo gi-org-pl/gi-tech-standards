@@ -71,7 +71,8 @@ Each action repository is structured in the same way:
 ├── .github/
 │   ├── workflows/
 │   │   ├── release.yaml
-│   │   └── test.yaml
+│   │   ├── test.yaml
+│   │   └── version.yaml
 │   └── CODEOWNERS
 ├── .gitignore
 ├── action.yaml
@@ -84,6 +85,8 @@ In the structure as above, each file serves its own purpose:
 
 - `.github/workflows/release.yaml` releases the next version of the action on merge to `main` (see rule #8),
 - `.github/workflows/test.yaml` runs the tests of the action on every pull request,
+- `.github/workflows/version.yaml` checks the title of every pull request and shows the version it would release (see
+  rule #8),
 - `.github/CODEOWNERS` assigns all files to the `@gi-org-pl/admins` team,
 - `action.yaml` defines the action: its name, description, inputs and steps,
 - `check-version.sh` is the script with the logic, named after the action,
@@ -139,16 +142,23 @@ In the structure as above, each file serves its own purpose:
 > major tag points at the newest full version, for the workflows that still use tags.
 >
 > Versions are released by the `release.yaml` workflow with [release-action](https://github.com/gi-org-pl/release-action),
-> not by hand. Every merge to `main` that changes the action releases the next patch version. To release a minor or
-> major version, run the workflow by hand and choose the part of the version to increase:
+> not by hand. Every merge to `main` that changes the action releases the next version, and the title of the pull
+> request picks it, as for every backend pull request
+> (see [Pull requests and versions](../conventions/PULL_REQUESTS.md)): `feat` releases a minor version, a `!` before
+> the colon a major version, and every other type a patch version. The `version.yaml` workflow runs release-action in
+> a dry run on every pull request, so a title that is not a Conventional Commit fails before the merge, and a valid one
+> shows the version it will release.
+>
+> [See release and version workflows of check-version-action](https://github.com/gi-org-pl/check-version-action/tree/main/.github/workflows).
+>
+> A breaking change, like a removed or renamed input, MUST be released as a new major version (`v2`), so its pull
+> request title has a `!`, for example `feat!: Rename the token input`.
+>
+> To release without a pull request, run the workflow by hand and choose the part of the version to increase:
 >
 > ```shell
 > gh workflow run release.yaml -f bump=minor
 > ```
->
-> [See release workflow of check-version-action](https://github.com/gi-org-pl/check-version-action/blob/main/.github/workflows/release.yaml).
->
-> A breaking change, like a removed or renamed input, MUST be released as a new major version (`v2`).
 
 > **#9. Action MUST be licensed under the MIT license.**
 >

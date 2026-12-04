@@ -10,7 +10,7 @@ in [RFC keywords](conventions/RFC.md).
   and how each project type runs.
 - [Code quality](tools/CODE_QUALITY.md) - ESLint and Prettier, their configuration files, and when to run them.
 - [CI/CD](tools/CI_CD.md) - which GitHub Actions a workflow may use and how to pin them, and how to create and release
-  our own actions.
+  our own actions, by the title of the pull request.
 
 Testing has no document of its own yet. The layout of test directories is in
 [Structure](conventions/STRUCTURE.md#tests), and the names of Gherkin files and scenarios are in
@@ -30,6 +30,8 @@ code and personal data.
   exports, function syntax, and names of Gherkin files and scenarios.
 - [Code owners](conventions/CODE_OWNERS.md) - the `CODEOWNERS` file that every repository needs, and which team owns
   which files.
+- [Pull requests and versions](conventions/PULL_REQUESTS.md) - pull request titles as Conventional Commits, squash
+  merges with one feature per commit, and the version that the `version` check sets from the title.
 - [RFC keywords](conventions/RFC.md) - what MUST, SHOULD, MAY and the other keywords mean in these documents.
 
 ## Learning
