@@ -15,6 +15,9 @@ standards to check or write code in other repositories, and for agents that edit
 - Documents that are not written as numbered rules yet describe their rules in prose.
 - The keywords MUST, SHOULD, MAY and the others mean what RFC 2119 says (`docs/backend/conventions/RFC.md`).
 - `research/` holds research behind past decisions. It is not a standard.
+- Before you open a backend pull request, read `docs/backend/conventions/PULL_REQUESTS.md`: the title is a
+  Conventional Commit (`feat: …`, `fix(scope): …`, `feat!: …`), the pull request is squash-merged under it, and the
+  `version` check sets the version from it. Never change `version` in `package.json` by hand.
 
 ## Editing the standards
 
