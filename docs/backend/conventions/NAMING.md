@@ -81,6 +81,27 @@ There are two things hard in programming: cache invalidation and naming things. 
 > array.map((item, index) => `${item.id} ${index}`);
 > ```
 
+> **#8. Object types of parameters and return values MUST be named.**
+>
+> Declare the object type with `type` in the same file and use its name in the signature. A shape written inline has
+> to be read field by field to learn what the object is, and long signatures become hard to follow. Export the type
+> only when another file needs its name. See
+> [`survey.repository.ts`](https://github.com/gi-org-pl/mypolitics-survey-producer-api/blob/main/src/modules/survey/infra/database/survey.repository.ts)
+> for an example.
+>
+> ```ts
+> // Good
+> type SurveyAccessRecord = { id: string; status: SurveyStatus };
+> type Pagination = { page: number; pageSize: number };
+>
+> function findAccessById(id: string): Promise<SurveyAccessRecord | null> {}
+> function listVersions(projectId: string, pagination: Pagination) {}
+>
+> // Bad
+> function findAccessById(id: string): Promise<{ id: string; status: SurveyStatus } | null> {}
+> function listVersions(projectId: string, pagination: { page: number; pageSize: number }) {}
+> ```
+
 ## Cucumber.js
 
 > **#1. Gherkin file MUST be named with the `.feature` extension.**
