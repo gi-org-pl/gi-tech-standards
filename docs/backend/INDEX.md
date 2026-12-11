@@ -27,7 +27,8 @@ code and personal data.
 - [Structure](conventions/STRUCTURE.md) - the four project types (service, Lambda function, CLI tool, scheduled
   script) and the directory layout of each, including tests and Nest.js modules.
 - [Naming](conventions/NAMING.md) - names of files, classes, functions and directories in TypeScript and Nest.js,
-  exports, function syntax, and names of Gherkin files and scenarios.
+  exports, function syntax, named object types for parameters and return values, and names of Gherkin files and
+  scenarios.
 - [Code owners](conventions/CODE_OWNERS.md) - the `CODEOWNERS` file that every repository needs, and which team owns
   which files.
 - [Pull requests and versions](conventions/PULL_REQUESTS.md) - pull request titles as Conventional Commits, squash
