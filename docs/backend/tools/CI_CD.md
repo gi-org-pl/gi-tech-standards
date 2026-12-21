@@ -58,6 +58,7 @@ When the same steps are copied between repositories, or there is no official act
 its own action. Take a look at the existing ones before creating a new one:
 
 - [bump-version-action](https://github.com/gi-org-pl/bump-version-action)
+- [check-api-breaking-changes-action](https://github.com/gi-org-pl/check-api-breaking-changes-action)
 - [check-crlf-action](https://github.com/gi-org-pl/check-crlf-action)
 - [check-file-permissions-action](https://github.com/gi-org-pl/check-file-permissions-action)
 - [check-version-action](https://github.com/gi-org-pl/check-version-action)
